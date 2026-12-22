@@ -114,3 +114,25 @@ tr.fv td{border-top:none;padding-top:0;padding-bottom:5px;font-size:11px;white-s
   .box{width:94vw;padding:12px}.box label{flex-wrap:wrap}.box input[type=number]{width:120px;font-size:16px}
   #toast{left:8px;right:8px}.toast{max-width:none}
 }
+
+/* ---------------- Ayrı pencere / tam ekran panel modu ---------------- */
+.vbtn{float:right;padding:0 6px;margin-left:6px;font-size:13px;line-height:18px;background:transparent;border-color:transparent;color:var(--mut)}
+.vbtn:hover{color:var(--gold2);border-color:var(--gold)}
+.wingrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.wingrid button{padding:10px}
+#viewbar{display:none}
+body.viewmode{overflow:hidden;height:100vh}
+body.viewmode main,body.viewmode .left,body.viewmode .right,body.viewmode .bottom{display:block;height:auto;border:0}
+body.viewmode [data-v]{display:none!important}
+body.viewmode [data-v].vshow{display:flex!important;flex-direction:column;position:fixed;left:0;right:0;top:34px;bottom:0;height:auto;z-index:5;background:var(--bg);border:0}
+body.viewmode .chartwrap.vshow{display:block!important;top:90px}
+body.viewmode header{display:none}
+body.viewmode.v-grafik header{display:flex;position:fixed;top:34px;left:0;right:0;z-index:6}
+body.viewmode .vbtn{display:none}
+body.viewmode #viewbar{display:flex;position:fixed;top:0;left:0;right:0;height:34px;align-items:center;gap:8px;padding:0 10px;background:#0d0f13;border-bottom:1px solid var(--line);z-index:7}
+#viewbar b{color:var(--gold2);letter-spacing:1px;margin-right:auto}
+body.viewmode .panel.vshow{padding:14px 18px;font-size:15px}
+body.viewmode .panel.vshow h3{font-size:15px}
+body.viewmode .panel.vshow table{font-size:15px}
+body.viewmode .panel.vshow .profinfo{font-size:14px}
+body.viewmode:fullscreen #viewbar,body.viewmode.fs #viewbar{opacity:.15}
+body.viewmode #viewbar:hover{opacity:1}

@@ -39,12 +39,13 @@
     <button id="btn-hist" title="Kaydedilen gerçek likidasyon seviyelerini zamana yayılmış olarak göster">Geçmiş Harita</button>
     <button id="btn-bt">Geçmiş Testi</button>
     <button id="btn-set">Ayarlar</button>
+    <button id="btn-win" title="Panelleri ayrı pencerelerde aç (çoklu monitör)">Pencereler</button>
   </div>
 </header>
 
 <main>
   <section class="left">
-    <div class="chartwrap">
+    <div class="chartwrap" data-v="grafik">
       <div id="chart"></div>
       <canvas id="overlay"></canvas>
       <div class="legend">
@@ -60,19 +61,19 @@
       <div class="chartinfo" id="chartinfo"></div>
     </div>
     <div class="bottom">
-      <div class="panel">
-        <h3>Seviyelere Göre Likidasyon <small>(Hyperliquid gerçek pozisyonlar)</small>
+      <div class="panel" data-v="profil">
+        <button class="vbtn" data-open="profil" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Seviyelere Göre Likidasyon <small>(Hyperliquid gerçek pozisyonlar)</small>
           <span class="rng" id="profrng"><button data-r="1">±%1</button><button data-r="2">±%2</button><button data-r="5">±%5</button><button data-r="10">±%10</button></span></h3>
         <div class="profwrap"><canvas id="prof"></canvas></div>
         <div class="profinfo" id="profinfo">Fareyle çubukların üstüne gel: o fiyattaki ve oraya kadar toplam likidasyon.</div>
       </div>
-      <div class="panel">
-        <h3><span id="feedtab" class="rng" style="float:none"><button data-t="liq">Gerçekleşen Likidasyonlar</button><button data-t="big">Büyük Alım / Satımlar</button></span></h3>
+      <div class="panel" data-v="likidasyon">
+        <button class="vbtn" data-open="likidasyon" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3><span id="feedtab" class="rng" style="float:none"><button data-t="liq">Gerçekleşen Likidasyonlar</button><button data-t="big">Büyük Alım / Satımlar</button></span></h3>
         <div class="sums" id="liqsums"></div>
         <div class="tbl" id="liqfeed"></div>
       </div>
-      <div class="panel">
-        <h3>Süpürme Günlüğü <small>(güçlü seviye alındı mı, sonra ne oldu — otomatik kayıt)</small></h3>
+      <div class="panel" data-v="gunluk">
+        <button class="vbtn" data-open="gunluk" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Süpürme Günlüğü <small>(güçlü seviye alındı mı, sonra ne oldu — otomatik kayıt)</small></h3>
         <div class="sums" id="jstats"></div>
         <div class="tbl" id="journal"></div>
       </div>
@@ -80,8 +81,8 @@
   </section>
 
   <aside class="right">
-    <div class="panel">
-      <h3>Alım / Satım Gücü <small>(Bybit + OKX + Hyperliquid gerçek işlemler)</small></h3>
+    <div class="panel" data-v="akis">
+      <button class="vbtn" data-open="akis" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Alım / Satım Gücü <small>(Bybit + OKX + Hyperliquid gerçek işlemler)</small></h3>
       <div class="tbl flowt" id="flow"></div>
       <div class="hint">Alım = piyasa emriyle alanlar (fiyatı yukarı iter), Satım = piyasa emriyle satanlar. OI = açık pozisyon değişimi: artıyorsa yeni pozisyon açılıyor, azalıyorsa pozisyonlar kapanıyor.</div>
     </div>
@@ -93,16 +94,16 @@
       </div>
       <div class="hint">Sadece bu büyüklüğün üstündeki likidasyon/stop kümeleri çizgi olarak gösterilir.</div>
     </div>
-    <div class="panel">
-      <h3><span id="lvtitle">Bölgelere Göre Likidasyon</span><span class="rng" id="lvmode"><button data-w="0">Tek tek</button><button data-w="250">$250</button><button data-w="500">$500</button><button data-w="1000">$1000</button></span></h3>
+    <div class="panel" data-v="bolge">
+      <button class="vbtn" data-open="bolge" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3><span id="lvtitle">Bölgelere Göre Likidasyon</span><span class="rng" id="lvmode"><button data-w="0">Tek tek</button><button data-w="250">$250</button><button data-w="500">$500</button><button data-w="1000">$1000</button></span></h3>
       <div class="tbl" id="levels"></div>
     </div>
-    <div class="panel">
-      <h3>Balina Pozisyonları <small>(Hyperliquid, BTC)</small></h3>
+    <div class="panel" data-v="balina">
+      <button class="vbtn" data-open="balina" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Balina Pozisyonları <small>(Hyperliquid, BTC)</small></h3>
       <div class="tbl" id="whales"></div>
     </div>
-    <div class="panel">
-      <h3>Tarayıcı Durumu</h3>
+    <div class="panel" data-v="durum">
+      <button class="vbtn" data-open="durum" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Tarayıcı Durumu</h3>
       <div id="scan" class="scan"></div>
       <div id="log" class="log"></div>
     </div>
@@ -143,6 +144,17 @@
   <div class="row"><button id="bt-close">Kapat</button></div>
 </div></div>
 
+<div class="modal" id="m-win"><div class="box">
+  <h2>Panelleri ayrı pencerede aç</h2>
+  <div class="hint">Her panel kendi penceresinde, ekranı tamamen kaplayarak açılır. Pencereyi istediğin monitöre sürükle, sonra pencerede <b>F11</b>'e bas ya da sağ üstteki ⛶ düğmesine tıkla. Tarama ana pencerede yapılır, diğer pencereler veriyi ondan alır (sınır aşılmaz). Ana pencereyi kapatma.</div>
+  <div class="wingrid">
+    <button data-open="grafik">Grafik</button><button data-open="profil">Seviyelere Göre Likidasyon</button><button data-open="bolge">Bölgelere Göre Likidasyon</button>
+    <button data-open="likidasyon">Gerçekleşen Likidasyonlar</button><button data-open="akis">Alım / Satım Gücü</button><button data-open="balina">Balina Pozisyonları</button>
+    <button data-open="gunluk">Süpürme Günlüğü</button><button data-open="durum">Tarayıcı Durumu</button>
+  </div>
+  <div class="row"><button id="win-close">Kapat</button></div>
+</div></div>
+<div id="viewbar"><b id="vtitle"></b><button id="vfs" title="Tam ekran (F11 gibi)">⛶ Tam ekran</button><button id="vmain" title="Ana ekrana dön">Ana ekran</button></div>
 <div id="toast"></div>
 
 <script src="lightweight-charts.js"></script>
