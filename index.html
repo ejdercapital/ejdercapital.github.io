@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>EJDER CAPITAL · Likidasyon Ekranı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#07080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EJDER Lik">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.png" alt=""><div><b>EJDER CAPITAL</b><span>LİKİDASYON · STOP · AKIŞ</span></div></div>
+  <div class="ticker">
+    <div class="sym">BTCUSDT</div>
+    <div id="price" class="price">—</div>
+    <div id="chg" class="chg"></div>
+    <div class="ftm"><span id="ftminfo" class="mut">Bybit fiyatı</span>
+      <input id="ftm-in" placeholder="MT5 fiyatını yaz + Enter" title="FTM/MT5'te gördüğün BTC fiyatını yaz, Enter'a bas. Ekrandaki bütün fiyatlar MT5 fiyatına çevrilir.">
+      <button id="ftm-reset" title="FTM farkını sıfırla">×</button></div>
+  </div>
+  <div class="tfs" id="tfs">
+    <button data-tf="1">1dk</button><button data-tf="5">5dk</button><button data-tf="15" class="on">15dk</button><button data-tf="60">1s</button><button data-tf="240">4s</button>
+  </div>
+  <div class="status">
+    <span class="dot" id="st-bybit"></span>Bybit
+    <span class="dot" id="st-okx"></span>OKX
+    <span class="dot" id="st-hl"></span>Hyperliquid
+    <span class="dot" id="st-db"></span>Kayıt
+  </div>
+  <div class="hbtns">
+    <button id="btn-color" title="Çizgi renkleri: Güven (balina/kalabalık) veya Yön (short/long)">Renk: Güven</button>
+    <button id="btn-hist" title="Kaydedilen gerçek likidasyon seviyelerini zamana yayılmış olarak göster">Geçmiş Harita</button>
+    <button id="btn-bt">Geçmiş Testi</button>
+    <button id="btn-set">Ayarlar</button>
+  </div>
+</header>
+
+<main>
+  <section class="left">
+    <div class="chartwrap">
+      <div id="chart"></div>
+      <canvas id="overlay"></canvas>
+      <div class="legend">
+        <span class="lg-trust"><i class="lg" style="background:#ff4d6d"></i>Tek kişi (kapatırsa kaybolur)</span>
+        <span class="lg-trust"><i class="lg" style="background:#f5c542"></i>Karışık</span>
+        <span class="lg-trust"><i class="lg" style="background:#2fd38c"></i>Kalabalık (güvenilir)</span>
+        <span class="lg-trust">· Fiyatın üstü short, altı long likidasyon</span>
+        <span class="lg-side"><i class="lg lg-sl"></i>Short likidasyon (fiyat çıkarsa)</span>
+        <span class="lg-side"><i class="lg lg-ll"></i>Long likidasyon (fiyat düşerse)</span>
+        <span>Sağ çubuklar: tüm gerçek likidasyon seviyeleri · Alttaki yeşil/kırmızı: alım-satım farkı, altın çizgi: birikimli fark</span>
+        <span>● Gerçekleşen: <b style="color:#33c6ff">L</b> = long patladı, <b style="color:#ff9a3c">S</b> = short patladı · <b style="color:#f0cf7a">▲▼</b> süpürme</span>
+      </div>
+      <div class="chartinfo" id="chartinfo"></div>
+    </div>
+    <div class="bottom">
+      <div class="panel">
+        <h3>Seviyelere Göre Likidasyon <small>(Hyperliquid gerçek pozisyonlar)</small>
+          <span class="rng" id="profrng"><button data-r="1">±%1</button><button data-r="2">±%2</button><button data-r="5">±%5</button><button data-r="10">±%10</button></span></h3>
+        <div class="profwrap"><canvas id="prof"></canvas></div>
+        <div class="profinfo" id="profinfo">Fareyle çubukların üstüne gel: o fiyattaki ve oraya kadar toplam likidasyon.</div>
+      </div>
+      <div class="panel">
+        <h3><span id="feedtab" class="rng" style="float:none"><button data-t="liq">Gerçekleşen Likidasyonlar</button><button data-t="big">Büyük Alım / Satımlar</button></span></h3>
+        <div class="sums" id="liqsums"></div>
+        <div class="tbl" id="liqfeed"></div>
+      </div>
+      <div class="panel">
+        <h3>Süpürme Günlüğü <small>(güçlü seviye alındı mı, sonra ne oldu — otomatik kayıt)</small></h3>
+        <div class="sums" id="jstats"></div>
+        <div class="tbl" id="journal"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="panel">
+      <h3>Alım / Satım Gücü <small>(Bybit + OKX + Hyperliquid gerçek işlemler)</small></h3>
+      <div class="tbl flowt" id="flow"></div>
+      <div class="hint">Alım = piyasa emriyle alanlar (fiyatı yukarı iter), Satım = piyasa emriyle satanlar. OI = açık pozisyon değişimi: artıyorsa yeni pozisyon açılıyor, azalıyorsa pozisyonlar kapanıyor.</div>
+    </div>
+    <div class="panel">
+      <h3>Güç Eşiği</h3>
+      <div class="thr">
+        <input type="range" id="thr" min="0" max="100" step="1">
+        <b id="thrv"></b>
+      </div>
+      <div class="hint">Sadece bu büyüklüğün üstündeki likidasyon/stop kümeleri çizgi olarak gösterilir.</div>
+    </div>
+    <div class="panel">
+      <h3><span id="lvtitle">Bölgelere Göre Likidasyon</span><span class="rng" id="lvmode"><button data-w="0">Tek tek</button><button data-w="250">$250</button><button data-w="500">$500</button><button data-w="1000">$1000</button></span></h3>
+      <div class="tbl" id="levels"></div>
+    </div>
+    <div class="panel">
+      <h3>Balina Pozisyonları <small>(Hyperliquid, BTC)</small></h3>
+      <div class="tbl" id="whales"></div>
+    </div>
+    <div class="panel">
+      <h3>Tarayıcı Durumu</h3>
+      <div id="scan" class="scan"></div>
+      <div id="log" class="log"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- Ayarlar -->
+<div class="modal" id="m-set"><div class="box">
+  <h2>Ayarlar</h2>
+  <label>Çizilecek en fazla seviye <input type="number" id="s-maxlines" min="4" max="60"></label>
+  <label>Kümeleme aralığı (fiyatın %'si) <input type="number" id="s-bin" step="0.01" min="0.02" max="0.5"></label>
+  <label>Alarm mesafesi (%) <input type="number" id="s-alertdist" step="0.05" min="0.05" max="3"></label>
+  <label>Alarm için en az küme büyüklüğü ($) <input type="number" id="s-alertmin" step="100000" min="0"></label>
+  <label>Likidasyon patlaması alarmı (1 dk içinde, $) <input type="number" id="s-burst" step="100000" min="0"></label>
+  <label>Listeye yazılacak en küçük likidasyon ($) <input type="number" id="s-feedmin" step="1000" min="0"></label>
+  <label>Grafikte işaretlenecek en küçük likidasyon (mum başına, $) <input type="number" id="s-markmin" step="10000" min="0"></label>
+  <label>"Büyük alım/satım" sayılacak en küçük emir ($) <input type="number" id="s-bigtrade" step="50000" min="10000"></label>
+  <label>İşlem başı risk ($) — lot hesabı için <input type="number" id="s-risk" step="5" min="1"></label>
+  <label>Tarama hızı (ağırlık/dk, en fazla 1100) <input type="number" id="s-budget" step="50" min="200" max="1100"></label>
+  <label class="chk"><input type="checkbox" id="s-sound"> Sesli alarm</label>
+  <label class="chk"><input type="checkbox" id="s-notif"> Masaüstü bildirimi</label>
+  <div class="row">
+    <button id="s-save" class="gold">Kaydet</button>
+    <button id="s-close">Kapat</button>
+    <button id="s-export">Kayıtları indir (CSV)</button>
+    <button id="s-refreshu">Balina listesini yenile</button>
+  </div>
+  <div class="hint" id="s-dbinfo"></div>
+</div></div>
+
+<!-- Geçmiş testi -->
+<div class="modal" id="m-bt"><div class="box wide">
+  <h2>Geçmiş Testi — BTC 15dk, son 12 ay (Bybit)</h2>
+  <div class="hint">Kurallar <b>strategy.js</b> içinde yazılı. Her işlemde %0,04 maliyet düşülür; stop ile hedef aynı mumdaysa stop sayılır. Veri ikiye bölünür: ilk 8 ay ayar seçimi (öğrenme), son 4 ay kontrol. Kontrol kısmı artıda değilse kural güvenilir değildir.</div>
+  <div class="row"><button id="bt-run" class="gold">Testi Çalıştır</button><span id="bt-prog"></span></div>
+  <div id="bt-out"></div>
+  <div id="bt-eq"></div>
+  <div class="row"><button id="bt-close">Kapat</button></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script src="lightweight-charts.js"></script>
+<div id="gate"><div class="gbox"><img src="logo.png" alt=""><h2>EJDER CAPITAL</h2><p>Likidasyon ekranı · giriş</p>
+<form id="gform"><input id="gpw" type="password" autocomplete="current-password" placeholder="Şifre" autofocus>
+<label class="gchk"><input type="checkbox" id="grem" checked> Bu cihazda hatırla</label>
+<button class="gold" type="submit">Giriş</button><div id="gerr"></div></form></div></div>
+<style>#gate{position:fixed;inset:0;z-index:100;background:#07080a;display:flex;align-items:center;justify-content:center}
+.gbox{width:min(340px,90vw);text-align:center}.gbox img{width:72px}.gbox h2{color:var(--gold2);letter-spacing:3px;margin:8px 0 2px}.gbox p{color:var(--mut);margin:0 0 18px}
+#gform{display:flex;flex-direction:column;gap:10px}#gpw{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);color:var(--txt);text-align:center;letter-spacing:2px}
+.gchk{color:var(--mut);font-size:12px;display:flex;gap:6px;justify-content:center;align-items:center}#gerr{color:var(--red);min-height:18px;font-size:13px}</style>
+<script>
+(async () => {
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const enc = await (await fetch('app.enc', { cache: 'no-cache' })).json();
+  async function tryKey(key) {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  async function run(bundle) {
+    document.getElementById('gate').remove();
+    const url = (code) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    window.__EJDER_WORKER = url(bundle.scanner);
+    const load = (code) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = url(code); s.onload = res; s.onerror = rej; document.body.appendChild(s); });
+    await load(bundle.strategy); await load(bundle.app);
+  }
+  // kayıtlı anahtar varsa şifre sormadan aç
+  try {
+    const saved = localStorage.getItem('ejder_k_' + enc.salt);
+    if (saved) { const key = await crypto.subtle.importKey('raw', b64(saved), 'AES-GCM', true, ['decrypt']); return run(await tryKey(key)); }
+  } catch (e) { /* yanlış/eski anahtar: şifre sor */ }
+  document.getElementById('gform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('gerr'); err.textContent = 'Kontrol ediliyor…';
+    try {
+      const pw = document.getElementById('gpw').value.trim().toUpperCase();
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      const bundle = await tryKey(key);
+      if (document.getElementById('grem').checked) {
+        const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+        try { localStorage.setItem('ejder_k_' + enc.salt, btoa(String.fromCharCode(...raw))); } catch (e2) { /* yok */ }
+      }
+      run(bundle);
+    } catch (e3) { err.textContent = 'Şifre yanlış.'; }
+  });
+})();
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
