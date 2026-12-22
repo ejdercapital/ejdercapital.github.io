@@ -138,3 +138,13 @@ body.viewmode:fullscreen #viewbar,body.viewmode.fs #viewbar{opacity:.15}
 body.viewmode #viewbar:hover{opacity:1}
 
 .sarb{border:1px solid #3a2f12;background:#110e05;border-radius:6px;padding:6px 8px;margin-bottom:8px}.sarb>b{color:#f0cf7a;letter-spacing:.5px}
+
+/* Botlar paneli: ana ekranda yer kaplamaz, kendi penceresinde açılır */
+.botpanel{display:none}
+body.viewmode .botpanel.vshow{overflow:auto}
+.botsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:10px}
+.botcard{border:1px solid #3a2f12;background:#110e05;border-radius:8px;padding:10px 12px}
+.botcard h4{margin:0 0 6px;color:#f0cf7a;font-size:13px;letter-spacing:.5px}
+.botcard .big{font-size:22px;font-weight:700}
+.botcard .kv{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:12px;margin-top:6px}
+.botcard .kv span:nth-child(odd){color:#8a8f99}

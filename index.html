@@ -39,6 +39,7 @@
     <button id="btn-hist" title="Kaydedilen gerçek likidasyon seviyelerini zamana yayılmış olarak göster">Geçmiş Harita</button>
     <button id="btn-bt">Geçmiş Testi</button>
     <button id="btn-set">Ayarlar</button>
+    <button id="btn-bots" class="gold" title="Botların işlemlerini ayrı pencerede aç">Botlar</button>
     <button id="btn-win" title="Panelleri ayrı pencerelerde aç (çoklu monitör)">Pencereler</button>
   </div>
 </header>
@@ -72,11 +73,15 @@
         <div class="sums" id="liqsums"></div>
         <div class="tbl" id="liqfeed"></div>
       </div>
-      <div class="panel" data-v="gunluk">
-        <button class="vbtn" data-open="gunluk" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Süpürme Günlüğü <small>(güçlü seviye alındı mı, sonra ne oldu — otomatik kayıt)</small></h3>
+      <div class="panel botpanel" data-v="botlar">
+        <button class="vbtn" data-open="botlar" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Botlar <small>(kağıt işlem — gerçek emir göndermez · sadece ekran açıkken çalışır)</small></h3>
+        <div class="botsum" id="botsum"></div>
         <div class="sarb"><b>SÜPÜRME BOTU</b> <small class="mut">(kağıt işlem · long süpürmesi → SHORT, short süpürmesi → LONG · stop yok · aynı bölgede en fazla 2 işlem · gerçek emir göndermez)</small><div id="sarbox"></div></div>
         <div class="sarb"><b>LİK DENGESİ BOTU</b> <small class="mut">(kağıt işlem · güzel likler alınınca o tarafta az, karşı tarafta ≥2 kat çok varsa karşı yöne · hedef: karşı taraftaki en büyük, tek kişiye bağlı olmayan lik bölgesi · stop yok · gerçek emir göndermez)</small><div id="dengebox"></div></div>
-        <div class="sums" id="jstats"></div>
+              </div>
+      <div class="panel" data-v="gunluk">
+        <button class="vbtn" data-open="gunluk" title="Bu paneli ayrı pencerede tam ekran aç">⛶</button><h3>Süpürme Günlüğü <small>(güçlü seviye alındı mı, sonra ne oldu — otomatik kayıt)</small></h3>
+<div class="sums" id="jstats"></div>
         <div class="tbl" id="journal"></div>
       </div>
     </div>
@@ -152,7 +157,7 @@
   <div class="wingrid">
     <button data-open="grafik">Grafik</button><button data-open="profil">Seviyelere Göre Likidasyon</button><button data-open="bolge">Bölgelere Göre Likidasyon</button>
     <button data-open="likidasyon">Gerçekleşen Likidasyonlar</button><button data-open="akis">Alım / Satım Gücü</button><button data-open="balina">Balina Pozisyonları</button>
-    <button data-open="gunluk">Süpürme Günlüğü</button><button data-open="durum">Tarayıcı Durumu</button>
+    <button data-open="botlar">Botlar</button><button data-open="gunluk">Süpürme Günlüğü</button><button data-open="durum">Tarayıcı Durumu</button>
   </div>
   <div class="row"><button id="win-close">Kapat</button></div>
 </div></div>
